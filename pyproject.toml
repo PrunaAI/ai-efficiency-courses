@@ -7,16 +7,25 @@ name = "ai-efficiency-courses"
 version = "0.1.0"
 description = "AI Efficiency Courses with Pruna"
 readme = "README.md"
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10,<3.14"
 dependencies = [
-    "pruna[full]==0.2.10",
+    "pruna==0.3.5",
+    "pruna[gptq]==0.3.5; sys_platform == 'linux'",
+    "torch==2.7.1",
+    # GPTQ: pruna 0.3.5 requires torch 2.7, and gptqmodel for torch 2.7 only exists as these wheels
+    # (Linux x86_64, not on PyPI). Direct URLs make `uv pip install git+...` work without index flags.
+    "gptqmodel @ https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp310-cp310-linux_x86_64.whl ; python_version == '3.10' and sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "gptqmodel @ https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp311-cp311-linux_x86_64.whl ; python_version == '3.11' and sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "gptqmodel @ https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp312-cp312-linux_x86_64.whl ; python_version == '3.12' and sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "gptqmodel @ https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp313-cp313-linux_x86_64.whl ; python_version == '3.13' and sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "llmcompressor==0.8.1",  # AWQ; pruna[awq] would require torch>=2.9, which breaks GPTQ
+    "transformers<5",
+    "torchao<0.14",
     "matplotlib",
     "jupyter>=1.1.1",
     "notebook>=6.0.0",
     "ipywidgets>=8.1.7",
     "widgetsnbextension",
-    "pyarrow<20",
-    "fsspec==2023.9.2",
     "ruff>=0.12.7",
     "pre-commit>=3.6.0",
     "plotly>=6.2.0",
@@ -36,10 +45,3 @@ Repository = "https://github.com/PrunaAI/ai-efficiency-courses"
 [tool.setuptools]
 packages = ["course", "slides"]
 py-modules = ["scripts.sync_notebooks", "scripts.add_colab_buttons"]
-
-[tool.uv]
-extra-index-url = [
-    "https://prunaai.pythonanywhere.com/",
-]
-index-strategy = "unsafe-best-match"
-prerelease = "allow"

@@ -1,10 +1,16 @@
 #!/bin/bash
+set -euo pipefail
 
 # Install UV if not already installed
 if ! command -v uv &> /dev/null; then
     echo "Installing UV..."
     curl -LsSf https://astral.sh/uv/install.sh | sh
-    source $HOME/.cargo/env
+    # The installer puts uv in ~/.local/bin (older versions used ~/.cargo/bin)
+    if [ -f "$HOME/.local/bin/env" ]; then
+        source "$HOME/.local/bin/env"
+    elif [ -f "$HOME/.cargo/env" ]; then
+        source "$HOME/.cargo/env"
+    fi
 fi
 
 # Initialize the project with UV
