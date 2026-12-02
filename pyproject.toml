@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.10,<3.14"
 dependencies = [
     "pruna==0.3.5",
-    "pruna[gptq]==0.3.5; sys_platform == 'linux'",
+    "pruna[gptq]==0.3.5; sys_platform == 'linux' and platform_machine == 'x86_64'",
     "torch==2.7.1",
     # GPTQ: pruna 0.3.5 requires torch 2.7, and gptqmodel for torch 2.7 only exists as these wheels
     # (Linux x86_64, not on PyPI). Direct URLs make `uv pip install git+...` work without index flags.

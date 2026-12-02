@@ -128,7 +128,7 @@ Located in `exercises/` and `solutions/` directories, our hands-on modules inclu
 
 ## Setup
 
-You can easily setup your coding environment with the options below. Dependencies are specified in the `pyproject.toml`. More specifically, you can complete the exercises with the `pruna` package, and go further with the `pruna_pro`. While `pruna` enable productive exploration of efficient AI topics, `pruna_pro` package allow to address more advanced topics.
+You can easily setup your coding environment with the options below. Dependencies are specified in the `pyproject.toml`. Most notebooks need a CUDA GPU (e.g. Google Colab).
 
 ### Option 1: Automated Setup (Recommended)
 
@@ -139,12 +139,10 @@ bash setup_exercises.sh
 ### Option 2: Manual Setup with UV
 
 ```bash
-# Install UV if not already installed
+# Install uv if not already installed
 curl -LsSf https://astral.sh/uv/install.sh | sh
-source $HOME/.cargo/env
 
-# Setup the project
-uv python install 3.10
+# Setup the project (uv also installs the right Python version)
 uv sync
 
 # Activate the environment
