@@ -72,6 +72,7 @@ name = "ai-efficiency-courses"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "diffusers" },
     { name = "gptqmodel", version = "4.0.0.dev0+cu126torch2.7", source = { url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp310-cp310-linux_x86_64.whl" }, marker = "python_full_version < '3.11' and platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "gptqmodel", version = "4.0.0.dev0+cu126torch2.7", source = { url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp311-cp311-linux_x86_64.whl" }, marker = "python_full_version == '3.11.*' and platform_machine == 'x86_64' and sys_platform == 'linux'" },
     { name = "gptqmodel", version = "4.0.0.dev0+cu126torch2.7", source = { url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp312-cp312-linux_x86_64.whl" }, marker = "python_full_version == '3.12.*' and platform_machine == 'x86_64' and sys_platform == 'linux'" },
@@ -102,6 +103,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "diffusers", specifier = "<0.38" },
     { name = "gptqmodel", marker = "python_full_version == '3.10.*' and platform_machine == 'x86_64' and sys_platform == 'linux'", url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp310-cp310-linux_x86_64.whl" },
     { name = "gptqmodel", marker = "python_full_version == '3.11.*' and platform_machine == 'x86_64' and sys_platform == 'linux'", url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp311-cp311-linux_x86_64.whl" },
     { name = "gptqmodel", marker = "python_full_version == '3.12.*' and platform_machine == 'x86_64' and sys_platform == 'linux'", url = "https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp312-cp312-linux_x86_64.whl" },
@@ -1578,7 +1580,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/d1/c8/3b2eeea99cc1136aa
 
 [[package]]
 name = "diffusers"
-version = "0.39.0"
+version = "0.37.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "filelock", version = "4.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -1595,9 +1597,9 @@ dependencies = [
     { name = "requests" },
     { name = "safetensors" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1a/81/6095237b86a3116c4789f28c4435d5296c00c0fc74ffde99008fd6b3a36c/diffusers-0.39.0.tar.gz", hash = "sha256:14bb1d98c85a0e463d734c99aaa73b480a7bc9bad22af30fbf730ef8f09c1d67", size = 4651240, upload-time = "2026-07-03T08:48:47.904Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/46/5c/f4c2eb8d481fe8784a7e2331fbaab820079c06676185fa6d2177b386d590/diffusers-0.37.1.tar.gz", hash = "sha256:2346c21f77f835f273b7aacbaada1c34a596a3a2cc6ddc99d149efcd0ec298fa", size = 4135139, upload-time = "2026-03-25T08:04:04.515Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/3f/3f/7469c46e9d22307ea686bab687d70e6bf328722952f9d10339f5e913e608/diffusers-0.39.0-py3-none-any.whl", hash = "sha256:912aca51b5787365110806e984d5555735bf8a461073bb8459029d0bca7870ef", size = 5631176, upload-time = "2026-07-03T08:48:45.337Z" },
+    { url = "https://files.pythonhosted.org/packages/9c/dd/51c38785ce5e1c287b5ad17ba550edaaaffce0deb0da4857019c6700fbaf/diffusers-0.37.1-py3-none-any.whl", hash = "sha256:0537c0b28cb53cf39d6195489bcf8f833986df556c10f5e28ab7427b86fc8b90", size = 5001536, upload-time = "2026-03-25T08:04:02.385Z" },
 ]
 
 [[package]]

@@ -20,6 +20,7 @@ dependencies = [
     "gptqmodel @ https://prunaai.pythonanywhere.com/packages/gptqmodel-4.0.0.dev0%2Bcu126torch2.7-cp313-cp313-linux_x86_64.whl ; python_version == '3.13' and sys_platform == 'linux' and platform_machine == 'x86_64'",
     "llmcompressor==0.8.1",  # AWQ; pruna[awq] would require torch>=2.9, which breaks GPTQ
     "transformers<5",
+    "diffusers<0.38",  # 0.38+ imports Qwen3VL classes that need transformers>=4.57
     "torchao<0.14",
     "matplotlib",
     "jupyter>=1.1.1",
