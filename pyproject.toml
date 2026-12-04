@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,23 +7,31 @@ name = "ai-efficiency-courses"
 version = "0.1.0"
 description = "AI Efficiency Courses with Pruna"
 readme = "README.md"
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.10,<3.14"
 dependencies = [
-    "pruna[full]==0.2.10",
+    # GPTQ in pruna 0.3.5 requires torch 2.7, and gptqmodel for torch 2.7 only exists as
+    # Linux x86_64 wheels on Pruna's index (see [tool.uv.sources]). Other platforms install without GPTQ.
+    "pruna==0.3.5",
+    "pruna[gptq]==0.3.5; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "gptqmodel==4.0.0.dev0+cu126torch2.7; sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "torch==2.7.1",
+    "llmcompressor==0.8.1",  # AWQ; pruna[awq] would require torch>=2.9, which breaks GPTQ
+    "transformers<5",
+    "diffusers<0.38",  # 0.38+ imports Qwen3VL classes that need transformers>=4.57
+    "torchao<0.14",  # 0.14+ fails to import on torch 2.7
     "matplotlib",
-    "jupyter>=1.1.1",
-    "notebook>=6.0.0",
-    "ipywidgets>=8.1.7",
-    "widgetsnbextension",
-    "pyarrow<20",
-    "fsspec==2023.9.2",
-    "ruff>=0.12.7",
-    "pre-commit>=3.6.0",
     "plotly>=6.2.0",
+    "jupyter>=1.1.1",
+    "ipywidgets>=8.1.7",
     "pymupdf>=1.26.3",
-    "ipython[all]>=8.37.0",
     "gradio-pdf>=0.0.22",
     "pdf2image>=1.17.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.7",
+    "pre-commit>=3.6.0",
 ]
 
 [project.scripts]
@@ -37,9 +45,11 @@ Repository = "https://github.com/PrunaAI/ai-efficiency-courses"
 packages = ["course", "slides"]
 py-modules = ["scripts.sync_notebooks", "scripts.add_colab_buttons"]
 
-[tool.uv]
-extra-index-url = [
-    "https://prunaai.pythonanywhere.com/",
-]
-index-strategy = "unsafe-best-match"
-prerelease = "allow"
+# gptqmodel is not on PyPI. `explicit` restricts this index to gptqmodel; everything else comes from PyPI.
+[tool.uv.sources]
+gptqmodel = { index = "pruna" }
+
+[[tool.uv.index]]
+name = "pruna"
+url = "https://prunaai.pythonanywhere.com/simple/"
+explicit = true
